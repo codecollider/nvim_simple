@@ -6,16 +6,15 @@ return {
     local map = scnvim.map
     local map_expr = scnvim.map_expr
 
-    scnvim.setup({
+  scnvim.setup({
       keymaps = {
-        ["<M-e>"] = map("editor.send_line", { "i", "n" }),
-        ["<C-e>"] = {
+        ["<M-CR>"] = map("editor.send_line", { "i", "n" }),
+        ["<C-CR>"] = {
           map("editor.send_block", { "i", "n" }),
           map("editor.send_selection", "x"),
         },
-        ["<CR>"] = map("postwin.toggle"),
-        ["<M-CR>"] = map("postwin.toggle", "i"),
-        ["<M-L>"] = map("postwin.clear", { "n", "i" }),
+        ["<M-p>"] = map("postwin.toggle", {"n", "i"}),
+        ["<M-l>"] = map("postwin.clear", { "n", "i" }),
         ["<C-k>"] = map("signature.show", { "n", "i" }),
         ["<F12>"] = map("sclang.hard_stop", { "n", "x", "i" }),
         ["<leader>st"] = map("sclang.start"),
